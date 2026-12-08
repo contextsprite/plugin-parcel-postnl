@@ -1,0 +1,30 @@
+{
+  "id": "parcel-postnl",
+  "name": "PostNL parcels",
+  "version": "0.1.0",
+  "about": "Where a PostNL parcel is and when it will come, by its tracking code and the postcode it goes to. No account needed. PostNL has no open service for this, so it reads PostNL's own track and trace through the Browser plugin.",
+  "runs": false,
+  "writes": [],
+  "hosts": [],
+  "uses": ["browser"],
+  "memory_mb": 16,
+  "settings": [
+    { "name": "postcode", "label": "Your postcode", "help": "PostNL shows a parcel only with the postcode it is going to. Yours is used unless another is given with the code." }
+  ],
+  "leaves": "The tracking code and the postcode go to PostNL, through the Browser plugin.",
+  "actions": [
+    {
+      "name": "track",
+      "about": "Where a PostNL parcel is: its status, whether it was delivered or waits at a pickup point, and the delivery window if PostNL gives one.",
+      "approval": "never",
+      "input": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "string", "description": "The tracking code, such as 3SYXSL0123456789." },
+          "postcode": { "type": "string", "description": "The postcode it is going to, if not the person's own." }
+        },
+        "required": ["code"]
+      }
+    }
+  ]
+}
